@@ -11,7 +11,7 @@ const chatUserSlice = createSlice({
       state.unshift(action.payload);
     },
     // If replacing with array of users
-    setChatUsers: (state, action: PayloadAction<User[]>) => {
+    setChatUsers: (_state, action: PayloadAction<User[]>) => {
       return action.payload;
     },
   },

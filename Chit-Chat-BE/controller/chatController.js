@@ -4,7 +4,6 @@ const User = require("../models/userModel");
 
 const accessChat = expressAsyncHandler(async (req, res) => {
     const { userId } = req.body;
-console.log("USER ID", userId)
     if (!userId) {
         return res.sendStatus(400)
     }
@@ -125,7 +124,6 @@ const addToGroup = expressAsyncHandler(async (req, res) => {
         }
 
     } catch (err) {
-        console.log("ERROR",err)
         throw new Error('Something went wrong')
     }
 });

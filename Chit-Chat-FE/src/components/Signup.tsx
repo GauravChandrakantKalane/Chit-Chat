@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import * as z from "zod";
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from "react-hook-form"
@@ -9,13 +9,13 @@ import { useNavigate } from 'react-router';
 import { addUser } from '../redux/feature/userSlice';
 import { BASE_URL } from '../utils';
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
-const ACCEPTED_IMAGE_TYPES = [
-  "image/jpeg",
-  "image/jpg",
-  "image/png",
-  "image/webp",
-];
+// const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+// const ACCEPTED_IMAGE_TYPES = [
+//   "image/jpeg",
+//   "image/jpg",
+//   "image/png",
+//   "image/webp",
+// ];
 
 const signupSchema = z.object({
   name: z.string().min(1, "Name is required").trim(),
@@ -27,20 +27,12 @@ const signupSchema = z.object({
     ),
   password: z.string().min(8, "Minimum 8 characters long").trim(),
   confirmPassword: z.string().min(8, "Minimum 8 characters long").trim(),
-  // pic: z
-  //   .any()
-  //   .refine((file) => file?.size <= MAX_FILE_SIZE, `Max image size is 5MB.`)
-  //   .refine(
-  //     (file) => ACCEPTED_IMAGE_TYPES.includes(file?.type),
-  //     "Only .jpg, .jpeg, .png and .webp formats are supported."
-  //   ),
 });
 
 type SignUpFormData = z.infer<typeof signupSchema>;
 
 
 function Signup() {
-  const [picUrl, setPicUrl] = useState(null);
   const [openToast, setOpenToast] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const dispatch = useDispatch();
@@ -48,21 +40,6 @@ function Signup() {
     const { handleSubmit,register,formState:{errors} } = useForm<SignUpFormData>({
         resolver:zodResolver(signupSchema)
     })
-  
-  const handleProfilePicUpload = (pic:any) => {
-    setOpenToast(false);
-    setToastMessage('');
-    if (pic === undefined) {
-      setOpenToast(true);
-      setToastMessage('Image not Selected')
-      return;
-    }
-
-    if (pic.type === 'image/jpeg' || pic.type === "image/png") {
-      const data = new FormData();
-      data.append('file', pic)
-    }
-  }
 
      const onSubmit = async (data: SignUpFormData) => {
        try {
@@ -84,24 +61,24 @@ function Signup() {
     <>
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="max-w-md mx-auto p-6 space-y-4"
+        className="w-full max-w-md mx-auto space-y-5"
       >
         {/* Name */}
         <div className="space-y-2">
           <label
             htmlFor="name"
-            className="block text-sm font-medium text-gray-700"
+            className="block text-sm font-semibold text-slate-300 tracking-wide"
           >
             Name*
           </label>
           <input
             id="text"
             {...register("name")}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+            className="w-full px-4 py-2.5 bg-slate-950/45 border border-slate-700/50 rounded-xl focus:ring-2 focus:ring-accent-teal/80 focus:border-transparent outline-none transition-all duration-300 text-slate-100 placeholder-slate-500 shadow-inner"
             placeholder="Enter name"
           />
           {errors.name && (
-            <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>
+            <p className="text-rose-400 text-xs font-medium mt-1">{errors.name.message}</p>
           )}
         </div>
 
@@ -109,18 +86,18 @@ function Signup() {
         <div className="space-y-2">
           <label
             htmlFor="email"
-            className="block text-sm font-medium text-gray-700"
+            className="block text-sm font-semibold text-slate-300 tracking-wide"
           >
             Email*
           </label>
           <input
             id="email"
             {...register("email")}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+            className="w-full px-4 py-2.5 bg-slate-950/45 border border-slate-700/50 rounded-xl focus:ring-2 focus:ring-accent-teal/80 focus:border-transparent outline-none transition-all duration-300 text-slate-100 placeholder-slate-500 shadow-inner"
             placeholder="Enter email"
           />
           {errors.email && (
-            <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
+            <p className="text-rose-400 text-xs font-medium mt-1">{errors.email.message}</p>
           )}
         </div>
 
@@ -128,7 +105,7 @@ function Signup() {
         <div className="space-y-2">
           <label
             htmlFor="password"
-            className="block text-sm font-medium text-gray-700"
+            className="block text-sm font-semibold text-slate-300 tracking-wide"
           >
             Password*
           </label>
@@ -136,11 +113,11 @@ function Signup() {
             id="password"
             type="password"
             {...register("password")}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+            className="w-full px-4 py-2.5 bg-slate-950/45 border border-slate-700/50 rounded-xl focus:ring-2 focus:ring-accent-teal/80 focus:border-transparent outline-none transition-all duration-300 text-slate-100 placeholder-slate-500 shadow-inner"
             placeholder="Enter password"
           />
           {errors.password && (
-            <p className="text-red-500 text-sm mt-1">
+            <p className="text-rose-400 text-xs font-medium mt-1 font-medium">
               {errors.password.message}
             </p>
           )}
@@ -150,7 +127,7 @@ function Signup() {
         <div className="space-y-2">
           <label
             htmlFor="confirmPassword"
-            className="block text-sm font-medium text-gray-700"
+            className="block text-sm font-semibold text-slate-300 tracking-wide"
           >
             Confirm Password*
           </label>
@@ -158,48 +135,33 @@ function Signup() {
             id="confirmPassword"
             type="password"
             {...register("confirmPassword")}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+            className="w-full px-4 py-2.5 bg-slate-950/45 border border-slate-700/50 rounded-xl focus:ring-2 focus:ring-accent-teal/80 focus:border-transparent outline-none transition-all duration-300 text-slate-100 placeholder-slate-500 shadow-inner"
             placeholder="Enter Confirm password"
           />
           {errors.confirmPassword && (
-            <p className="text-red-500 text-sm mt-1">
+            <p className="text-rose-400 text-xs font-medium mt-1 font-medium">
               {errors.confirmPassword.message}
             </p>
           )}
         </div>
 
-        {/* Picture Upload */}
-        {/* <div className="space-y-2">
-          <label
-            htmlFor="pic"
-            className="block text-sm font-medium text-gray-700"
-          >
-            Profile Picture
-          </label>
-          <input
-            id="pic"
-            type="file"
-            accept="image/png, image/jpeg, image/jpg, image/webp"
-            // onChange={(e) => {
-            //   e.preventDefault();
-            //   handleProfilePicUpload(e.target.value);
-            // }}
-            {...register("pic")}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
-            // placeholder="Enter Confirm password"
-          /> */}
-          {/* {errors.pic && (
-          <p className="text-red-500 text-sm mt-1">
-            {errors.pic.message}
-          </p>
-        )} */}
-        {/* </div> */}
-
         <Button
           variant="contained"
           type="submit"
-          className="w-full mt-6"
-          sx={{ textTransform: "none", py: 1.5 }}
+          className="w-full mt-6 hover:scale-[1.01] transition-transform duration-300"
+          sx={{
+            textTransform: "none",
+            py: 1.5,
+            borderRadius: "12px",
+            background: "linear-gradient(135deg, var(--color-accent-teal) 0%, var(--color-accent-indigo) 100%)",
+            fontWeight: 600,
+            fontSize: "0.95rem",
+            boxShadow: "0 4px 15px 0 rgba(38, 204, 194, 0.2)",
+            "&:hover": {
+              background: "linear-gradient(135deg, var(--color-accent-indigo) 0%, var(--color-accent-purple) 100%)",
+              boxShadow: "0 4px 20px 0 rgba(99, 102, 241, 0.4)",
+            }
+          }}
         >
           SignUp
         </Button>

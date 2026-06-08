@@ -1,22 +1,22 @@
 import { Box } from "@mui/material";
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { BASE_URL } from "../utils";
 import UserCard from "./UserCard";
 import {useDispatch, useSelector } from "react-redux";
 import { selectChatUser } from "../redux/feature/selectedChatUserSlice";
 import CreateGroupModal from "./CreateGroupModal";
-import { addChatUser, setChatUsers } from "../redux/feature/chatUserSlice";
+import { setChatUsers } from "../redux/feature/chatUserSlice";
 import type { User } from "../utils/types";
 import { addAllMessages } from "../redux/feature/selectedChatMessage";
 
-function Users() {
+function Users({socket}:{socket:any}) {
   const [searchInput, setSearchInput] = useState("");
   const [users, setUsers] = useState([]);
   const { data } = useSelector((state: any) => state.user);
   const selectedChatUser = useSelector((state:any) => state.selectedChatUser)
   const userInfo = localStorage.getItem("userInfo") || '';
-  const userData = JSON.parse(userInfo); 
+  const userData = userInfo ? JSON.parse(userInfo) : null; 
   const dispatch = useDispatch();
   const chatUser =  useSelector((state:any) => state.chatUser)
 
@@ -35,10 +35,13 @@ function Users() {
        );
        if (response?.status === 200) {
          dispatch(selectChatUser(response?.data));
-        fetchAllMessages(response?.data?._id);
+         fetchAllMessages(response?.data?._id);
+         if (socket) {
+           socket.emit("join chat", response?.data?._id);
+         }
        }
      } catch (err) {
-       console.log("Error while handling user select", err);
+       console.error("Error while handling user select", err);
      }
    };
 
@@ -46,8 +49,11 @@ function Users() {
     try {
       dispatch(selectChatUser(userChat));
       fetchAllMessages(userChat?._id);
+      if (socket) {
+        socket.emit("join chat", userChat?._id);
+      }
     } catch (err: any) {
-      console.log("Error while selecting chat", err);
+      console.error("Error while selecting chat", err);
     }
   }
 
@@ -63,7 +69,7 @@ function Users() {
         dispatch(addAllMessages(response?.data))
       }
     } catch (err) {
-      console.log("Error while fetching all messages", err);
+      console.error("Error while fetching all messages", err);
     }
   }
   
@@ -118,39 +124,42 @@ function Users() {
     <Box
       sx={{
         width: {
-          // xs:'100%',
+          xs: "100%",
           sm: "40%",
           md: "30%",
-        }, // Using sx for MUI consistency
-        height: "100%", // Take up 100% of the yellow container's height
-        bgcolor: "#ffff",
-        border: "1px solid #ddd",
-        padding: 2,
-        display: "flex", // Turn Box into a Flex container
-        flexDirection: "column", // Stack items vertically
+        },
+        height: "100%",
+        background: "var(--color-glass-bg)",
+        backdropFilter: "blur(16px)",
+        border: "1px solid var(--color-glass-border)",
+        borderRadius: "24px",
+        padding: 3,
+        display: "flex",
+        flexDirection: "column",
+        boxShadow: "0 8px 32px 0 rgba(0, 0, 0, 0.3)",
       }}
     >
       {/* Header - Fixed height */}
-      <div className="md:flex flex-row justify-between items-center shrink-0">
+      <div className="flex flex-row justify-between items-center shrink-0 mb-4">
         <div>
-          <h2 className="text-lg font-bold">My Chats</h2>
+          <h2 className="text-xl font-bold text-slate-100 tracking-wide">My Chats</h2>
         </div>
         <CreateGroupModal />
       </div>
 
       {/* Search - Fixed height */}
-      <div className="w-full my-4 shrink-0">
+      <div className="w-full mb-4 shrink-0">
         <input
           id="user"
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
-          className="w-full px-4 py-2 border border-gray-300 rounded-md outline-none transition focus:ring-2 focus:ring-blue-500"
-          placeholder="Search User"
+          className="w-full px-4 py-2.5 bg-slate-950/45 border border-slate-700/50 rounded-xl focus:ring-2 focus:ring-accent-teal/80 focus:border-transparent outline-none transition-all duration-300 text-slate-100 placeholder-slate-500 shadow-inner"
+          placeholder="Search users..."
         />
       </div>
 
       {/* User List - Flexible & Scrollable */}
-      <div className="flex-1 overflow-y-auto pr-2 custom-scrollbar">
+      <div className="flex-1 overflow-y-auto pr-1 custom-scrollbar space-y-2">
         {searchInput &&
           users.map((user: User) => {
             let isCurrent = user?._id == data?._id ? true : false;
@@ -185,7 +194,7 @@ function Users() {
           })}
 
         {users.length === 0 && searchInput && (
-          <p className="text-gray-400 text-center mt-4">No users found</p>
+          <p className="text-slate-500 text-center mt-6 text-sm font-medium">No users found</p>
         )}
       </div>
     </Box>

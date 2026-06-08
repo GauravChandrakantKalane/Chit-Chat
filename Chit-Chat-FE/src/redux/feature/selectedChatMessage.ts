@@ -6,8 +6,8 @@ const selectedChatMessageSlice = createSlice({
     name: "chatMessageSlice",
     initialState,
     reducers: {
-        addAllMessages: (state, action) => {
-           return state = action.payload;
+        addAllMessages: (_state, action) => {
+           return action.payload;
         },
         addNewMessage: (state, action) => {
             state.push(action.payload);

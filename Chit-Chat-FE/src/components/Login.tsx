@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useForm } from "react-hook-form";
@@ -60,30 +60,30 @@ function Login() {
     <>
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="max-w-md mx-auto p-6 space-y-4"
+        className="w-full max-w-md mx-auto space-y-5"
       >
         <div className="space-y-2">
           <label
             htmlFor="email"
-            className="block text-sm font-medium text-gray-700"
+            className="block text-sm font-semibold text-slate-300 tracking-wide"
           >
             Email
           </label>
           <input
             id="email"
             {...register("email")}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+            className="w-full px-4 py-2.5 bg-slate-950/45 border border-slate-700/50 rounded-xl focus:ring-2 focus:ring-accent-teal/80 focus:border-transparent outline-none transition-all duration-300 text-slate-100 placeholder-slate-500 shadow-inner"
             placeholder="Enter your email"
           />
           {errors.email && (
-            <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
+            <p className="text-rose-400 text-xs font-medium mt-1">{errors.email.message}</p>
           )}
         </div>
 
         <div className="space-y-2">
           <label
             htmlFor="password"
-            className="block text-sm font-medium text-gray-700"
+            className="block text-sm font-semibold text-slate-300 tracking-wide"
           >
             Password
           </label>
@@ -91,11 +91,11 @@ function Login() {
             id="password"
             type="password"
             {...register("password")}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+            className="w-full px-4 py-2.5 bg-slate-950/45 border border-slate-700/50 rounded-xl focus:ring-2 focus:ring-accent-teal/80 focus:border-transparent outline-none transition-all duration-300 text-slate-100 placeholder-slate-500 shadow-inner"
             placeholder="Enter your password"
           />
           {errors.password && (
-            <p className="text-red-500 text-sm mt-1">
+            <p className="text-rose-400 text-xs font-medium mt-1">
               {errors.password.message}
             </p>
           )}
@@ -104,8 +104,20 @@ function Login() {
         <Button
           variant="contained"
           type="submit"
-          className="w-full mt-6"
-          sx={{ textTransform: "none", py: 1.5 }}
+          className="w-full mt-6 hover:scale-[1.01] transition-transform duration-300"
+          sx={{
+            textTransform: "none",
+            py: 1.5,
+            borderRadius: "12px",
+            background: "linear-gradient(135deg, var(--color-accent-teal) 0%, var(--color-accent-indigo) 100%)",
+            fontWeight: 600,
+            fontSize: "0.95rem",
+            boxShadow: "0 4px 15px 0 rgba(38, 204, 194, 0.2)",
+            "&:hover": {
+              background: "linear-gradient(135deg, var(--color-accent-indigo) 0%, var(--color-accent-purple) 100%)",
+              boxShadow: "0 4px 20px 0 rgba(99, 102, 241, 0.4)",
+            }
+          }}
         >
           Login
         </Button>

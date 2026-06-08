@@ -1,5 +1,4 @@
 export const isSameSenderMargin = (messages:any, m:any, i:number, userId:number) => {
-  // console.log(i === messages.length - 1);
 
   if (
     i < messages.length - 1 &&

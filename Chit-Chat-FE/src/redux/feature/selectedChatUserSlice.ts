@@ -17,8 +17,8 @@ const selectedChatUserSlice = createSlice({
   name: "chat",
   initialState,
   reducers: {
-      selectChatUser: (state, action) => {
-          return state = action.payload;
+      selectChatUser: (_state, action) => {
+          return action.payload;
     },
     addUserInChat: (state:Chat | null, action: PayloadAction<User>) => {
       if (!state) return;

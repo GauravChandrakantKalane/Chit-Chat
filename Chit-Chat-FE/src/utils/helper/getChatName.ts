@@ -1,5 +1,3 @@
-import type { User } from "../types";
-
  const getChatUserName = (data:any, isSearching:boolean = false, currentUser:string): string => {
   if (isSearching && isSearching) {
     return data.name || "";
